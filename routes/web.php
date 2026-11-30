@@ -26,4 +26,4 @@ Route::get('/products/{id}', [ProductController::class, 'show'])->middleware('au
 
 Route::get('/products/{id}/edit', [ProductController::class, 'edit'])->middleware('auth')->name('products.edit');
 Route::put('/products/{id}', [ProductController::class, 'update'])->middleware('auth')->name('products.update');
-//Route::delete('/products/{id}', [ProductController::class, 'destroy'])->middleware('auth')->name('products.destroy');
+Route::delete('/products/{id}', [ProductController::class, 'destroy'])->middleware('auth')->name('products.destroy');

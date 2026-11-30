@@ -19,6 +19,12 @@
        <a href="{{ route('products.show', $product->id) }}">Detayları Gör</a>
 
        <a href="{{ route('products.edit', $product->id) }}">Düzenle</a>
+
+         <form action="{{ route('products.destroy', $product->id) }}" method="POST" style="display: inline;">
+                @csrf
+                @method('DELETE')
+                <button type="submit" onclick="return confirm('Bu ürünü silmek istediğinize emin misiniz?')">Sil</button>
+          </form>
     @empty
         <p>Henüz ürün eklenmedi.</p>
     @endforelse
