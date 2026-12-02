@@ -7,9 +7,19 @@
 </head>
 <body>
 
-    <h1>Kle Ürün Sistemi</h1>
-    <p>Ana sayfaya hoş geldiniz</p>
+   
+    @extends('layouts.app')
+
     
-    <a href="{{ route('products.index') }}">Ürün Listesine Git</a>
+    @section('title', 'Ana Sayfa | KLE')
+  
+    @section('content')
+        <h1>KLE Ürün Yönetim Sistemi</h1>
+
+        <p>Hoş geldiniz! Ürünlerinizi buradan yönetebilirsiniz.</p>
+
+        <a href="{{ route('products.index') }}">Ürünleri Gör</a>
+    @endsection
+
 </body>
 </html>
