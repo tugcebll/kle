@@ -1,12 +1,9 @@
-<!DOCTYPE html>
-<html lang="tr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ürün Listesi</title>
-</head>
-<body>
 
+@extends('layouts.app')
+
+@section('title', 'Ürün Listesi | KLE')
+
+@section('content')
 
     <h1>Ürün Listesi</h1>
 
@@ -15,20 +12,33 @@
     @endif
 
     @forelse ($products as $product)
-       <p> {{ $product->name }} - {{ $product->price }} TL</p>
-       <a href="{{ route('products.show', $product->id) }}">Detayları Gör</a>
 
-       <a href="{{ route('products.edit', $product->id) }}">Düzenle</a>
+        <p class="product-name">{{ $product->name }} - {{ $product->price }} TL</p>
 
-         <form action="{{ route('products.destroy', $product->id) }}" method="POST" style="display: inline;">
+        <div class="product-actions">
+
+            <a href="{{ route('products.show', $product->id) }}" class="btn btn-detail">
+                Detayları Gör
+            </a>
+
+            <a href="{{ route('products.edit', $product->id) }}" class="btn btn-edit">
+                Düzenle
+            </a>
+
+            <form action="{{ route('products.destroy', $product->id) }}" method="POST">
                 @csrf
                 @method('DELETE')
-                <button type="submit" onclick="return confirm('Bu ürünü silmek istediğinize emin misiniz?')">Sil</button>
-          </form>
+
+                <button type="submit" class="btn btn-delete"
+                    onclick="return confirm('Bu ürünü silmek istediğinize emin misiniz?')">
+                    Sil
+                </button>
+            </form>
+
+        </div>
+
     @empty
         <p>Henüz ürün eklenmedi.</p>
     @endforelse
-    
 
-</body>
-</html>
+@endsection
