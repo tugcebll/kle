@@ -4,9 +4,18 @@
 @section('title', 'Ana Sayfa | KLE')
 
 @section('content')
-    <h1>KLE Ürün Yönetim Sistemi</h1>
+    <div class="home-container">
+        <div class="home-content">
+            <h1>KLE Ürün Yönetim Sistemi</h1>
 
-    <p>Hoş geldiniz! Ürünlerinizi buradan yönetebilirsiniz.</p>
+            <p>
+                Hoş geldiniz! Ürünlerinizi kolayca görüntüleyebilir,
+                ekleyebilir ve yönetebilirsiniz.
+            </p>
 
-    <a href="{{ route('products.index') }}">Ürünleri Gör</a>
+            <a href="{{ route('products.index') }}" class="home-button">
+                Ürünleri Gör
+            </a>
+        </div>
+    </div>
 @endsection

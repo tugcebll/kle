@@ -1,20 +1,31 @@
-<!DOCTYPE html>
-<html lang="tr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ürün Detayı</title>
-</head>
-<body>
-    <h1>Ürün Detayı</h1>
 
-    <h2>{{ $product->name}}</h2>
+@extends('layouts.app')
 
-    <p>Fiyat: {{ $product->price }} TL</p>
+@section('title', 'Ürün Detayı | KLE')
 
-    <p>Açıklama: {{ $product->description }}</p>
+@section('content')
 
-    <a href="{{ route('products.index') }}">Ürün Listesine Dön</a>
-    
-</body>
-</html>
+    <div class="detail-card">
+
+        <h1>Ürün Detayı</h1>
+
+        <div class="detail-info">
+            <h2>{{ $product->name }}</h2>
+
+            <p class="detail-price">
+                {{ $product->price }} TL
+            </p>
+
+            <div class="detail-description">
+                <h3>Ürün Açıklaması</h3>
+                <p>{{ $product->description }}</p>
+            </div>
+        </div>
+
+        <a href="{{ route('products.index') }}" class="btn btn-detail">
+            Ürün Listesine Dön
+        </a>
+
+    </div>
+
+@endsection

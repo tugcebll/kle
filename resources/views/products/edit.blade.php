@@ -1,34 +1,52 @@
-<!DOCTYPE html>
-<html lang="tr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ürün Düzenle</title>
-</head>
-<body>
+@extends('layouts.app')
 
-    <h1>Ürün Düzenle </h1>
+@section('title', 'Ürün Düzenle | KLE')
 
-    <form action="{{ route('products.update', $product->id) }}" method="POST">
-        
+@section('content')
 
-        @csrf
-        @method('PUT')
+    <div class="form-card">
 
-        <label for="name">Ürün Adı:</label>
-        <input type="text" name="name" id="name" value="{{ old('name', $product->name) }}">
+        <h1>Ürün Düzenle</h1>
 
-        <label for="price">Fiyat:</label>
-        <input type="number" name="price" id="price" step="0.01" value="{{ old('price', $product->price) }}">
+        <form action="{{ route('products.update', $product->id) }}" method="POST">
 
-        <label for="description">Açıklama:</label>
-        <textarea name="description" id="description">{{ old('description', $product->description) }}</textarea>
+            @csrf
+            @method('PUT')
 
-        <button type="submit">Güncelle</button>
+            <div class="form-group">
+                <label for="name">Ürün Adı:</label>
+                <input
+                    type="text"
+                    name="name"
+                    id="name"
+                    value="{{ old('name', $product->name) }}"
+                >
+            </div>
 
-    </form>
+            <div class="form-group">
+                <label for="price">Fiyat:</label>
+                <input
+                    type="number"
+                    name="price"
+                    id="price"
+                    step="0.01"
+                    value="{{ old('price', $product->price) }}"
+                >
+            </div>
 
-    <a href="{{ route('products.index') }}">Ürün Listesine Geri Dön</a>
+            <div class="form-group">
+                <label for="description">Açıklama:</label>
+                <textarea name="description" id="description">{{ old('description', $product->description) }}</textarea>
+            </div>
 
-</body>
-</html>
+            <button type="submit" class="btn-primary">Güncelle</button>
+
+        </form>
+
+        <p>
+            <a href="{{ route('products.index') }}">Ürün Listesine Geri Dön</a>
+        </p>
+
+    </div>
+
+@endsection

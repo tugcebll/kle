@@ -1,30 +1,37 @@
 
 @extends('layouts.app')
-@section('title','Ürün Ekle | KLE')
+
+@section('title', 'Ürün Ekle | KLE')
 
 @section('content')
 
-    <h1>Yeni Ürün Ekle</h1>
+    <div class="form-card">
 
-    <form action="{{ route('products.store') }}" method="POST">
+        <h1>Yeni Ürün Ekle</h1>
 
-        @csrf
+        <form action="{{ route('products.store') }}" method="POST">
 
-        <label for="name" class="product-name">Ürün Adı:</label>
-        <input type="text" id="name" name="name" value="{{ old('name') }}">
-        <br>
+            @csrf
 
-        <label for="price" class="product-name">Fiyat:</label>
-        <input type="number" id="price" name="price" value="{{ old('price') }}" step="0.01">
-        <br>
+            <div class="form-group">
+                <label for="name">Ürün Adı:</label>
+                <input type="text" id="name" name="name" value="{{ old('name') }}">
+            </div>
 
-        <label for="description" class="product-name">Açıklama:</label>
-        <br>
-        <textarea id="description" name="description">{{ old('description') }}</textarea>
-        <br>
+            <div class="form-group">
+                <label for="price">Fiyat:</label>
+                <input type="number" id="price" name="price" value="{{ old('price') }}" step="0.01">
+            </div>
 
-        <button type="submit">Ürün Ekle</button>
+            <div class="form-group">
+                <label for="description">Açıklama:</label>
+                <textarea id="description" name="description">{{ old('description') }}</textarea>
+            </div>
 
-    </form>
+            <button type="submit" class="btn-primary">Ürün Ekle</button>
+
+        </form>
+
+    </div>
 
 @endsection

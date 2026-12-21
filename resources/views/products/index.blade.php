@@ -5,40 +5,68 @@
 
 @section('content')
 
-    <h1>Ürün Listesi</h1>
+    <div class="products-container">
 
-    @if (session('success'))
-        <p>{{ session('success') }}</p>
-    @endif
+        <div class="products-header">
+            <div>
+                <h1>Ürünler</h1>
+                <p>Eklediğiniz ürünleri buradan yönetebilirsiniz.</p>
+            </div>
 
-    @forelse ($products as $product)
-
-        <p class="product-name">{{ $product->name }} - {{ $product->price }} TL</p>
-
-        <div class="product-actions">
-
-            <a href="{{ route('products.show', $product->id) }}" class="btn btn-detail">
-                Detayları Gör
+            <a href="{{ route('products.create') }}" class="btn btn-add">
+                Ürün Ekle
             </a>
+        </div>
 
-            <a href="{{ route('products.edit', $product->id) }}" class="btn btn-edit">
-                Düzenle
-            </a>
+        @if (session('success'))
+            <p class="success-message">{{ session('success') }}</p>
+        @endif
 
-            <form action="{{ route('products.destroy', $product->id) }}" method="POST">
-                @csrf
-                @method('DELETE')
+        <div class="products-list">
 
-                <button type="submit" class="btn btn-delete"
-                    onclick="return confirm('Bu ürünü silmek istediğinize emin misiniz?')">
-                    Sil
-                </button>
-            </form>
+            @forelse ($products as $product)
+
+                <div class="product-card">
+
+                    <div class="product-info">
+                        <h2>{{ $product->name }}</h2>
+                        <p>{{ $product->price }} TL</p>
+                    </div>
+
+                    <div class="product-actions">
+
+                        <a href="{{ route('products.show', $product->id) }}" class="btn btn-detail">
+                            Detayları Gör
+                        </a>
+
+                        <a href="{{ route('products.edit', $product->id) }}" class="btn btn-edit">
+                            Düzenle
+                        </a>
+
+                        <form action="{{ route('products.destroy', $product->id) }}" method="POST">
+                            @csrf
+                            @method('DELETE')
+
+                            <button type="submit" class="btn btn-delete"
+                                onclick="return confirm('Bu ürünü silmek istediğinize emin misiniz?')">
+                                Sil
+                            </button>
+                        </form>
+
+                    </div>
+
+                </div>
+
+            @empty
+
+                <div class="empty-products">
+                    <p>Henüz ürün eklenmedi.</p>
+                </div>
+
+            @endforelse
 
         </div>
 
-    @empty
-        <p>Henüz ürün eklenmedi.</p>
-    @endforelse
+    </div>
 
 @endsection
