@@ -17,7 +17,7 @@ class RegisterController extends Controller
         $validated = $request->validate([
             'full_name' => 'required|string|max:255',
             'email' => 'required|email|unique:users,email',
-            'password' => 'required|confirmed',
+            'password' => 'required|confirmed|min:6',
             'password_confirmation' => 'required',
         ],[
             'full_name.required'=>'Ad Soyad alanı zorunludur.',

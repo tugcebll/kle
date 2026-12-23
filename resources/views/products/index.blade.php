@@ -39,20 +39,6 @@
                             Detayları Gör
                         </a>
 
-                        <a href="{{ route('products.edit', $product->id) }}" class="btn btn-edit">
-                            Düzenle
-                        </a>
-
-                        <form action="{{ route('products.destroy', $product->id) }}" method="POST">
-                            @csrf
-                            @method('DELETE')
-
-                            <button type="submit" class="btn btn-delete"
-                                onclick="return confirm('Bu ürünü silmek istediğinize emin misiniz?')">
-                                Sil
-                            </button>
-                        </form>
-
                     </div>
 
                 </div>

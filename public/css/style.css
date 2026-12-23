@@ -21,7 +21,6 @@ body {
     padding: 0 24px;
 }
 
-
 .site-header {
     background-color: #ffffff;
     border-bottom: 1px solid #e5e7eb;
@@ -68,15 +67,11 @@ body {
     cursor: pointer;
 }
 
-
-
 .site-main {
     flex: 1;
     padding-top: 40px;
     padding-bottom: 40px;
 }
-
-
 
 .site-footer {
     padding: 18px 24px;
@@ -86,8 +81,6 @@ body {
     color: #6b7280;
     font-size: 13px;
 }
-
-
 
 .btn {
     display: inline-flex;
@@ -119,8 +112,6 @@ body {
     color: #374151;
     border-color: #d1d5db;
 }
-
-
 
 .products-container {
     width: 100%;
@@ -187,10 +178,6 @@ body {
     gap: 10px;
 }
 
-.product-actions form {
-    margin: 0;
-}
-
 .success-message {
     margin-bottom: 20px;
     padding: 12px;
@@ -206,8 +193,6 @@ body {
     border-radius: 12px;
     color: #6b7280;
 }
-
-
 
 .form-card {
     max-width: 460px;
@@ -252,6 +237,25 @@ body {
 }
 
 .form-group input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.form-group textarea {
+    width: 100%;
+    min-height: 120px;
+    padding: 10px 13px;
+    border: 1px solid #d1d5db;
+    border-radius: 7px;
+    background-color: #ffffff;
+    font-family: inherit;
+    font-size: 14px;
+    resize: vertical;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group textarea:focus {
     border-color: #2563eb;
     box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
 }
@@ -302,8 +306,6 @@ body {
     font-size: 14px;
 }
 
-
-
 .home-container {
     width: 100%;
     min-height: 400px;
@@ -347,26 +349,6 @@ body {
 
 .home-button:hover {
     background-color: #1d4ed8;
-}
-
-
-.form-group textarea {
-    width: 100%;
-    min-height: 120px;
-    padding: 10px 13px;
-    border: 1px solid #d1d5db;
-    border-radius: 7px;
-    background-color: #ffffff;
-    font-family: inherit;
-    font-size: 14px;
-    resize: vertical;
-    outline: none;
-    transition: border-color 0.2s, box-shadow 0.2s;
-}
-
-.form-group textarea:focus {
-    border-color: #2563eb;
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
 }
 
 .detail-card {
@@ -418,26 +400,17 @@ body {
     color: #6b7280;
 }
 
-.form-group textarea {
-    width: 100%;
-    min-height: 120px;
-    padding: 10px 13px;
-    border: 1px solid #d1d5db;
-    border-radius: 7px;
-    background-color: #ffffff; 
-    font-family: inherit;
-    font-size: 14px;
-    resize: vertical;
-    outline: none;
-    transition: border-color 0.2s, box-shadow 0.2s;
+.detail-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
 }
 
-.form-group textarea:focus {
-    border-color: #2563eb;
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+.detail-actions form {
+    margin: 0;
 }
-
-
 
 @media (max-width: 768px) {
     .container {
@@ -446,11 +419,11 @@ body {
     }
 
     .navbar {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: nowrap;
-    gap: 24px;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: nowrap;
+        gap: 24px;
     }
 
     .logo {
@@ -495,10 +468,10 @@ body {
     }
 
     .products-header {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
     }
 
     .products-header h1 {
@@ -541,14 +514,13 @@ body {
     }
 }
 
-
 @media (max-width: 480px) {
-   .navbar {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: nowrap;
-    gap: 16px;
+    .navbar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: nowrap;
+        gap: 16px;
     }
 
     .nav-links {
@@ -575,13 +547,12 @@ body {
         font-size: 21px;
     }
 
-
     .btn {
         padding: 7px 10px;
         font-size: 12px;
     }
 
-   .products-header {
+    .products-header {
         flex-direction: row;
         align-items: center;
         justify-content: space-between;
@@ -628,8 +599,6 @@ body {
         white-space: nowrap;
         flex-shrink: 0;
     }
-
-    
 
     .form-group label {
         font-size: 13px;
@@ -726,10 +695,18 @@ body {
         overflow-wrap: anywhere;
     }
 
+    .detail-actions {
+        gap: 8px;
+    }
+
+    .detail-actions .btn {
+        padding: 7px 9px;
+        font-size: 11px;
+    }
+
     .detail-card > .btn {
         width: 100%;
         padding: 10px;
         font-size: 13px;
     }
 }
-

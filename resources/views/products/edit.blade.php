@@ -1,3 +1,4 @@
+
 @extends('layouts.app')
 
 @section('title', 'Ürün Düzenle | KLE')
@@ -20,7 +21,12 @@
                     name="name"
                     id="name"
                     value="{{ old('name', $product->name) }}"
+                    required
                 >
+
+                @error('name')
+                    <p class="message-error">{{ $message }}</p>
+                @enderror
             </div>
 
             <div class="form-group">
@@ -31,15 +37,28 @@
                     id="price"
                     step="0.01"
                     value="{{ old('price', $product->price) }}"
+                    required
                 >
+
+                @error('price')
+                    <p class="message-error">{{ $message }}</p>
+                @enderror
             </div>
 
             <div class="form-group">
                 <label for="description">Açıklama:</label>
-                <textarea name="description" id="description">{{ old('description', $product->description) }}</textarea>
+                <textarea
+                    name="description"
+                    id="description"
+                    required
+                >{{ old('description', $product->description) }}</textarea>
+
+                @error('description')
+                    <p class="message-error">{{ $message }}</p>
+                @enderror
             </div>
 
-            <button type="submit" class="btn-primary">Güncelle</button>
+            <button type="submit" class="btn btn-primary">Güncelle</button>
 
         </form>
 

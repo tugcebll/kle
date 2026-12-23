@@ -8,6 +8,7 @@ KLE, Laravel kullanılarak geliştirilmiş bir ürün yönetim sistemidir. Proje
 - Laravel 12
 - MySQL 8.4
 - Docker
+- Composer
 - HTML
 - CSS
 
@@ -27,13 +28,31 @@ KLE, Laravel kullanılarak geliştirilmiş bir ürün yönetim sistemidir. Proje
 
 Projeyi bilgisayarınıza indirdikten sonra proje klasöründe terminali açın.
 
-Docker konteynerlerini başlatmak için:
+**1. Ortam dosyasını oluşturun:**
+
+```bash
+copy .env.example .env
+```
+
+**2. Docker konteynerlerini oluşturup başlatın:**
 
 ```bash
 docker compose up -d --build
 ```
 
-Veritabanı tablolarını oluşturmak için:
+**3. Composer paketlerini yükleyin:**
+
+```bash
+docker compose exec app composer install
+```
+
+**4. Laravel uygulama anahtarını oluşturun:**
+
+```bash
+docker compose exec app php artisan key:generate
+```
+
+**5. Veritabanı tablolarını oluşturun:**
 
 ```bash
 docker compose exec app php artisan migrate

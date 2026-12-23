@@ -87,7 +87,7 @@ class ProductController extends Controller
         $product = Product::findOrFail($id);
         $product->delete();
 
-        return redirect()->route('products.index')
+        return redirect()->route('home')
             ->with('success', 'Ürün başarıyla silindi.');
     }
 }

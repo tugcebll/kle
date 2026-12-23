@@ -22,6 +22,26 @@
             </div>
         </div>
 
+        <div class="detail-actions">
+
+            <a href="{{ route('products.edit', $product->id) }}" class="btn btn-edit">
+                Ürünü Düzenle
+            </a>
+
+            <form action="{{ route('products.destroy', $product->id) }}" method="POST"
+                onsubmit="return confirm('Bu ürünü silmek istediğinize emin misiniz?')">
+
+                @csrf
+                @method('DELETE')
+
+                <button type="submit" class="btn btn-delete">
+                    Ürünü Sil
+                </button>
+
+            </form>
+
+        </div>
+
         <a href="{{ route('products.index') }}" class="btn btn-detail">
             Ürün Listesine Dön
         </a>
