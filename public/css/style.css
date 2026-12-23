@@ -424,7 +424,7 @@ body {
     padding: 10px 13px;
     border: 1px solid #d1d5db;
     border-radius: 7px;
-    background-color: #ffffff;
+    background-color: #ffffff; 
     font-family: inherit;
     font-size: 14px;
     resize: vertical;
@@ -438,21 +438,43 @@ body {
 }
 
 
+
 @media (max-width: 768px) {
-    .navbar {
-        flex-direction: column;
-        align-items: flex-start;
-        padding-top: 16px;
-        padding-bottom: 16px;
-    }
-
-    .nav-links {
-        gap: 12px;
-    }
-
     .container {
         padding-left: 16px;
         padding-right: 16px;
+    }
+
+    .navbar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    gap: 24px;
+    }
+
+    .logo {
+        flex-shrink: 0;
+    }
+
+    .nav-links {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        flex-wrap: nowrap;
+        gap: 16px;
+        width: auto;
+    }
+
+    .nav-links a {
+        font-size: 16px;
+        white-space: nowrap;
+    }
+
+    .nav-links button {
+        padding: 10px 15px;
+        font-size: 14px;
+        white-space: nowrap;
     }
 
     .site-main {
@@ -473,50 +495,241 @@ body {
     }
 
     .products-header {
-        align-items: flex-start;
-        flex-direction: column;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    }
+
+    .products-header h1 {
+        font-size: 26px;
     }
 
     .product-card {
-        align-items: flex-start;
-        flex-direction: column;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+    }
+
+    .product-actions {
+        width: auto;
+        flex-wrap: nowrap;
+        gap: 8px;
+    }
+
+    .detail-card {
+        width: 100%;
+        max-width: 600px;
+        padding: 28px;
+    }
+
+    .detail-card h1 {
+        font-size: 26px;
+    }
+
+    .detail-info h2 {
+        font-size: 22px;
+    }
+
+    .detail-price {
+        font-size: 19px;
+    }
+
+    .detail-description {
+        padding: 18px;
     }
 }
 
+
 @media (max-width: 480px) {
-    .form-card {
-        padding: 24px 20px;
-        margin: 10px auto;
+   .navbar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    gap: 16px;
     }
 
-    .form-card h1 {
-        font-size: 24px;
+    .nav-links {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        flex-wrap: nowrap;
+        gap: 10px;
+        width: auto;
+    }
+
+    .nav-links a {
+        font-size: 11px;
+        white-space: nowrap;
+    }
+
+    .nav-links button {
+        padding: 6px 8px;
+        font-size: 11px;
+        white-space: nowrap;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+
+    .btn {
+        padding: 7px 10px;
+        font-size: 12px;
+    }
+
+   .products-header {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+    }
+
+    .products-header h1 {
+        font-size: 22px;
+    }
+
+    .products-header p {
+        font-size: 12px;
+    }
+
+    .product-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 15px;
+    }
+
+    .product-info h2 {
+        font-size: 16px;
+    }
+
+    .product-info p {
+        font-size: 14px;
     }
 
     .product-actions {
         width: 100%;
+        flex-wrap: wrap;
+        gap: 8px;
     }
 
-    .product-actions a,
-    .product-actions form,
-    .product-actions button {
-        flex: 1;
+    .product-actions .btn {
+        padding: 7px 9px;
+        font-size: 11px;
     }
 
-    .product-actions button {
+    .btn-add {
+        padding: 7px 9px;
+        font-size: 11px;
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+
+    
+
+    .form-group label {
+        font-size: 13px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+        font-size: 13px;
+    }
+
+    .home-content h1 {
+        font-size: 22px;
+    }
+
+    .home-content p {
+        font-size: 14px;
+    }
+
+    .home-button {
+        padding: 9px 18px;
+        font-size: 13px;
+    }
+
+    .form-card {
         width: 100%;
+        max-width: 100%;
+        margin: 12px auto;
+        padding: 22px 16px;
+    }
+
+    .form-card h1 {
+        font-size: 21px;
+        margin-bottom: 22px;
+    }
+
+    .form-group {
+        margin-bottom: 16px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+        width: 100%;
+        max-width: 100%;
+        font-size: 14px;
+    }
+
+    .form-group textarea {
+        min-height: 110px;
+    }
+
+    .btn-primary {
+        width: 100%;
+        min-height: 44px;
+        font-size: 14px;
+    }
+
+    .form-card > p {
+        font-size: 13px;
     }
 
     .detail-card {
-        padding: 24px 20px;
-        margin: 10px auto;
+        width: 100%;
+        max-width: 100%;
+        margin: 12px auto;
+        padding: 22px 16px;
     }
 
     .detail-card h1 {
-        font-size: 24px;
+        font-size: 21px;
+        margin-bottom: 22px;
     }
 
     .detail-info h2 {
-        font-size: 21px;
+        font-size: 18px;
+        overflow-wrap: anywhere;
+    }
+
+    .detail-price {
+        font-size: 17px;
+        margin-bottom: 20px;
+    }
+
+    .detail-description {
+        padding: 14px;
+        margin-bottom: 22px;
+    }
+
+    .detail-description h3 {
+        font-size: 15px;
+    }
+
+    .detail-description p {
+        font-size: 13px;
+        overflow-wrap: anywhere;
+    }
+
+    .detail-card > .btn {
+        width: 100%;
+        padding: 10px;
+        font-size: 13px;
     }
 }
+
