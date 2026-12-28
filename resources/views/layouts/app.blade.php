@@ -13,11 +13,11 @@
 
     <header class="site-header">
         <nav class="navbar container" aria-label="Ana menü">
-            <a href="/" class="logo">KLE</a>
+            <a href="{{ route('products.index') }}" class="logo">KLE</a>
 
             <div class="nav-links">
                 @auth
-                    <a href="/">Ana Sayfa</a>
+                    
                     <a href="{{ route('products.index') }}">Ürünler</a>
                     <a href="{{ route('products.create') }}">Ürün Ekle</a>
 

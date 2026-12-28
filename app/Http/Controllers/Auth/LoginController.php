@@ -30,7 +30,7 @@ class LoginController extends Controller
         ])){
 
             $request->session()->regenerate();
-            return redirect()->route('home');
+            return redirect()->route('products.index');
         }
 
         return back()->withErrors([

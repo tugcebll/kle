@@ -5,9 +5,7 @@ use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\ProductController;
 
-Route::get('/', [ProductController::class, 'index'])
-    ->middleware('auth')
-    ->name('home');
+
 
 
 Route::get('/register', [RegisterController::class, 'create'])->name('register');
