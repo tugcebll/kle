@@ -6,6 +6,9 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\ProductController;
 
 
+Route::get('/', function () {
+    return redirect()->route('login');
+});
 
 
 Route::get('/register', [RegisterController::class, 'create'])->name('register');
